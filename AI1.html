@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIと未来をつくろう｜地域AIスクール（松戸市根木内）</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-blue: #0056b3;
+            --accent-orange: #ff8c00;
+            --bg-light: #fdfdfd;
+            --white: #ffffff;
+            --text-dark: #222;
+            --section-space: 100px;
+        }
+
+        /* --- 基本スタイル --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; color: var(--text-dark); background-color: var(--bg-light); word-break: break-all; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+        section { padding: var(--section-space) 0; }
+
+        /* --- 見出し --- */
+        h2 { text-align: center; font-size: 2.2rem; font-weight: 900; margin-bottom: 50px; color: var(--main-blue); }
+        h2 span { font-size: 1rem; display: block; color: var(--accent-orange); margin-bottom: 8px; letter-spacing: 2px; }
+
+        /* --- ボタン(CTA) --- */
+        .btn-wrapper { text-align: center; margin: 30px 0; }
+        .micro-copy { font-size: 0.9rem; color: var(--accent-orange); font-weight: bold; margin-bottom: 8px; display: block; }
+        .btn { display: inline-block; padding: 20px 50px; border-radius: 50px; font-weight: 900; transition: 0.3s; box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2); cursor: pointer; border: none; }
+        .btn-cta { background: var(--accent-orange); color: var(--white) !important; font-size: 1.3rem; }
+        .btn-cta:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(255, 140, 0, 0.4); }
+
+        /* --- ヘッダー --- */
+        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); height: 80px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .logo { font-size: 1.3rem; font-weight: 900; color: var(--main-blue); border-left: 5px solid var(--accent-orange); padding-left: 12px; line-height: 1; }
+        nav ul { display: flex; gap: 25px; font-weight: 700; font-size: 0.95rem; }
+        nav ul li a:hover { color: var(--accent-orange); }
+
+        /* --- ヒーローエリア --- */
+        .hero { 
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200') center/cover; 
+            padding: 160px 0; 
+            text-align: center; 
+            color: var(--white);
+            border-radius: 0 0 50px 50px;
+        }
+        .hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.8); 
+        }
+        .hero p { 
+            font-size: 1.25rem; 
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 10px rgba(0,0,0,0.8);
+            line-height: 1.8;
+        }
+
+        /* --- 特徴セクション --- */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feature-card { background: #fff; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border: 1px solid #f0f0f0; }
+        .feature-card img { width: 80px; height: 80px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.5rem; color: var(--main-blue); margin-bottom: 15px; }
+
+        /* --- 中高生コース --- */
+        .course-box { background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.08); border-top: 10px solid var(--accent-orange); }
+        .course-content { padding: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; align-items: center; }
+        .course-text h3 { font-size: 2rem; color: var(--main-blue); margin-bottom: 20px; line-height: 1.4; }
+        .benefit-card { background: #f8fafd; padding: 35px; border-radius: 20px; border: 1px solid #e0e6ed; }
+        .benefit-card h4 { color: var(--accent-orange); margin-bottom: 20px; font-weight: 900; font-size: 1.1rem; border-bottom: 2px solid var(--accent-orange); display: inline-block; }
+        .benefit-list li { margin-bottom: 15px; font-weight: 700; display: flex; align-items: flex-start; }
+        .benefit-list li::before { content: "✅"; margin-right: 12px; font-size: 1.1rem; }
+
+        /* --- 講師紹介 --- */
+        .teacher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .teacher-card { background: #fff; border-radius: 24px; padding: 40px; text-align: center; border: 1px solid #eee; transition: 0.3s; }
+        .teacher-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .teacher-img { width: 140px; height: 140px; background: #f0f0f0; border-radius: 50%; margin: 0 auto 20px; overflow: hidden; border: 4px solid var(--bg-light); }
+        .teacher-img img { width: 100%; height: 100%; object-fit: cover; }
+        .teacher-card h4 { font-size: 1.4rem; color: var(--main-blue); }
+        .teacher-card h4 span { font-size: 0.9rem; color: #666; display: block; font-weight: 400; margin-top: 5px; }
+        .teacher-msg { font-size: 0.95rem; font-style: italic; color: #555; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; line-height: 1.7; }
+
+        /* --- アクセス --- */
+        .access-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .access-info { padding: 50px; }
+        .access-info h3 { font-size: 1.8rem; color: var(--main-blue); margin-bottom: 20px; }
+        .map-area { background: #e5e5e5; min-height: 350px; display: flex; align-items: center; justify-content: center; color: #777; font-weight: bold; }
+
+        /* --- フッター --- */
+        footer { background: var(--main-blue); color: var(--white); padding: 80px 0 40px; text-align: center; }
+        .footer-cta h2 { color: var(--white); font-size: 2.2rem; margin-bottom: 20px; }
+        .footer-cta h2::after { background: var(--white); }
+
+        /* --- スマホ調整 --- */
+        @media (max-width: 768px) {
+            header { height: 70px; }
+            nav { display: none; }
+            .hero { padding: 100px 0; border-radius: 0 0 30px 30px; }
+            .course-content { padding: 30px 20px; }
+            .access-info { padding: 30px 20px; }
+            section { padding: 60px 0; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="logo">地域AIスクール</div>
+        <nav>
+            <ul>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#curriculum">コース</a></li>
+                <li><a href="#teachers">講師</a></li>
+                <li><a href="#access">アクセス</a></li>
+            </ul>
+        </nav>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScx3UfwFS-0VtcD8_Q0CoLN790ZIn0Rp-ecK3SR7M_QBfD4pA/viewform?usp=header" target="_blank" class="btn btn-cta" style="padding: 10px 25px; font-size: 0.85rem; box-shadow: none;">無料申込</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>AIと未来を<br>つくろう</h1>
+        <p>「AIは魔法じゃない、最高の道具だ」<br>松戸市根木内から、次世代のクリエイターを育てる完全無料の中高生向けAIスクール。</p>
+        <div class="btn-wrapper">
+            <span class="micro-copy">＼ 知識ゼロ歓迎！PC貸出もございます ／</span>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScx3UfwFS-0VtcD8_Q0CoLN790ZIn0Rp-ecK3SR7M_QBfD4pA/viewform?usp=header" target="_blank" class="btn btn-cta">無料で参加申し込む</a>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="container">
+    <h2><span>ABOUT</span>スクールの特徴</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/1018/1018573.png" alt="地域">
+            <h3>地域密着・対面重視</h3>
+            <p>松戸市根木内での交流を大切にしています。オンラインでは得られない、仲間と教え合い刺激し合う「場所」を提供します。</p>
+        </div>
+        <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="無料">
+            <h3>なぜ完全無料なの？</h3>
+            <p>「IT格差をなくし、地域の才能を伸ばしたい」という有志の想いで運営しています。営業目的の勧誘は一切ありませんのでご安心ください。</p>
+        </div>
+        <div class="feature-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/2010/2010490.png" alt="プロ">
+            <h3>プロ直伝の本質</h3>
+            <p>講師は現役エンジニア。単なるツールの使いかたではなく、社会で通用する「AIを使いこなす思考法」を伝授します。</p>
+        </div>
+    </div>
+</section>
+
+<section id="curriculum" style="background: #f0f4f8;">
+    <div class="container">
+        <h2><span>COURSE</span>中高生向けAIクリエイティブコース</h2>
+        
+        <div class="course-box">
+            <div class="course-content">
+                <div class="course-text">
+                    <h3>AIを「相棒」にして、<br>一生モノの創造力を。</h3>
+                    <p>これからの時代、AIは避けて通れない必須スキルです。当スクールでは、AIを補助として使いこなしながら、自分のアイデアを形にする実践を繰り返します。</p>
+                    <p style="margin-top: 15px;">Pythonの基礎から、AIを使ったWeb制作、デジタル作品制作まで。学校では教わらない「未来の遊び方・創り方」を体験しましょう。</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>このコースで身につく力</h4>
+                    <ul class="benefit-list">
+                        <li><strong>AI活用スキル：</strong>制作スピードを10倍にする「操り方」</li>
+                        <li><strong>問題解決能力：</strong>AIと共にエラーを乗り越えるエンジニア思考</li>
+                        <li><strong>自信と実績：</strong>「自分だけで作品を作れた」という成功体験</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="btn-wrapper" style="padding-bottom: 50px;">
+                <span class="micro-copy">＼ 定員制につきお早めにお申し込みください ／</span>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScx3UfwFS-0VtcD8_Q0CoLN790ZIn0Rp-ecK3SR7M_QBfD4pA/viewform?usp=header" target="_blank" class="btn btn-cta">中高生コースに無料で申し込む</a>
+            </div>
+        </div>
+        
+        <p style="margin-top: 30px; text-align: center; font-size: 0.9rem; color: #666;">
+            
+        </p>
+    </div>
+</section>
+
+<section id="teachers" class="container">
+    <h2><span>TEACHERS</span>講師の想い</h2>
+    <div class="teacher-grid">
+        <div class="teacher-card">
+            <div class="teacher-img"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=aoi" alt="aoi"></div>
+            <h4>aoi<span>AIリサーチャー</span></h4>
+            <p class="teacher-msg">「最新のAI技術は、都会だけでなくこの松戸からも世界へ繋がっています。新しい道具を手に入れて、自分の可能性を広げるワクワクを一緒に体験しましょう！」</p>
+        </div>
+        <div class="teacher-card">
+            <div class="teacher-img"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=masa" alt="masa"></div>
+            <h4>masa<span>エンジニア歴20年</span></h4>
+            <p class="teacher-msg">「AIは決して魔法ではありません。仕組みを知れば、自分のアイデアを形にする最強の『相棒』になります。一生モノの技術と、創る楽しさを伝授します。」</p>
+        </div>
+    </div>
+</section>
+
+<section id="access" class="container">
+    <h2><span>ACCESS</span>アクセス</h2>
+    <div class="access-container">
+        <div class="access-info">
+            <h3>根木内会場</h3>
+            <p>千葉県松戸市根木内<br>（JR常磐線 北小金駅より徒歩約15分 / バス5分）</p>
+            <p style="margin-top:30px; font-weight: bold; border-left: 4px solid var(--accent-orange); padding-left: 15px;">
+                開校日：毎週土曜日 13:00 - 17:00
+            </p>
+            <p style="font-size:0.85rem; color:#666; margin-top:20px;">
+                ※住宅街につき、詳細な住所はお申し込み確定後に個別にご案内いたします。
+            </p>
+        </div>
+        <div class="map-area">
+            <p>Google Map プレビュー<br><span style="font-size: 0.8rem; font-weight: normal;">(参加確定後に詳細地点を共有)</span></p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-cta">
+    <div class="container">
+        <h2>今、この場所から未来を変えよう。</h2>
+        <p style="margin-bottom: 30px; opacity: 0.9;">まずは気軽な見学・体験からスタートしませんか？</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScx3UfwFS-0VtcD8_Q0CoLN790ZIn0Rp-ecK3SR7M_QBfD4pA/viewform?usp=header" target="_blank" class="btn btn-cta">無料で参加申し込む</a>
+        <p style="margin-top:60px; font-size:0.8rem; opacity:0.6;">&copy; 2026 地域AIスクール @松戸市根木内</p>
+    </div>
+</footer>
+
+</body>
+</html>
+
+
